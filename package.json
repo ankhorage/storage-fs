@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/storage-fs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Filesystem-backed MediaStorageAdapter for local development and self-hosted object storage.",
   "keywords": [
     "adapter",
