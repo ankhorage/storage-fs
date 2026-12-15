@@ -1,0 +1,2202 @@
+{
+  "packageName": "Ankhorage Filesystem Storage",
+  "packageId": "@ankhorage/storage-fs",
+  "description": "Filesystem-backed MediaStorageAdapter for local development and self-hosted object storage.",
+  "purpose": "Provide an explicit local filesystem adapter that implements the MediaStorageAdapter contract from @ankhorage/contracts/storage.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.0.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/storage-fs",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/features/storage/adapters/collectObjectPathsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/isMissingEntry.ts"
+      ],
+      "exports": [
+        "collectObjectPathsAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/confineObjectPathAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/isMissingEntry.ts",
+        "src/features/storage/utils/storageFailure.ts"
+      ],
+      "exports": [
+        "confineObjectPathAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/adapters/createFsStorageAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/listObjectsAsync.ts",
+        "src/features/storage/adapters/removeObjectAsync.ts",
+        "src/features/storage/adapters/resolveObjectAsync.ts",
+        "src/features/storage/adapters/uploadObjectAsync.ts",
+        "src/features/storage/domain/buildPublicUrl.ts",
+        "src/features/storage/domain/parseStorageLocation.ts",
+        "src/features/storage/utils/storageFailure.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "createFsStorageAdapter"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/adapters/fsStorage.testSupport.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": [
+        "bytes",
+        "errorCode",
+        "FsFixture",
+        "seedObjects",
+        "useFsFixture"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/listObjectsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/collectObjectPathsAsync.ts",
+        "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "src/features/storage/adapters/openRootAsync.ts",
+        "src/features/storage/adapters/readObjectMetadataAsync.ts",
+        "src/features/storage/domain/parseStorageLocation.ts",
+        "src/features/storage/domain/parseStoragePrefix.ts",
+        "src/features/storage/utils/runGuardedAsync.ts",
+        "src/features/storage/utils/storageFailure.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "listObjectsAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/openRootAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/isMissingEntry.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "openRootAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/readObjectMetadataAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/readSidecarContentTypeAsync.ts"
+      ],
+      "exports": [
+        "readObjectMetadataAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/isMissingEntry.ts",
+        "src/features/storage/utils/sidecarPath.ts"
+      ],
+      "exports": [
+        "readSidecarContentTypeAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/removeObjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "src/features/storage/adapters/openRootAsync.ts",
+        "src/features/storage/adapters/removeSidecarAsync.ts",
+        "src/features/storage/domain/parseStorageLocation.ts",
+        "src/features/storage/utils/isFileAsync.ts",
+        "src/features/storage/utils/runGuardedAsync.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "removeObjectAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/removeSidecarAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/sidecarPath.ts"
+      ],
+      "exports": [
+        "removeSidecarAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/resolveObjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "src/features/storage/adapters/openRootAsync.ts",
+        "src/features/storage/domain/buildPublicUrl.ts",
+        "src/features/storage/domain/parseStorageLocation.ts",
+        "src/features/storage/utils/isFileAsync.ts",
+        "src/features/storage/utils/runGuardedAsync.ts",
+        "src/features/storage/utils/storageFailure.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "resolveObjectAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/uploadObjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "src/features/storage/adapters/openRootAsync.ts",
+        "src/features/storage/adapters/writeSidecarAsync.ts",
+        "src/features/storage/domain/buildPublicUrl.ts",
+        "src/features/storage/domain/parseStorageLocation.ts",
+        "src/features/storage/utils/isFileAsync.ts",
+        "src/features/storage/utils/runGuardedAsync.ts",
+        "src/features/storage/utils/storageFailure.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "uploadObjectAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/writeSidecarAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/sidecarPath.ts"
+      ],
+      "exports": [
+        "writeSidecarAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/domain/buildPublicUrl.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "buildPublicUrl"
+      ]
+    },
+    {
+      "path": "src/features/storage/domain/parseStorageLocation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/domain/parseStorageLocation.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/domain/parseStorageLocation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/storageFailure.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "parseStorageLocation"
+      ]
+    },
+    {
+      "path": "src/features/storage/domain/parseStoragePrefix.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/storageFailure.ts"
+      ],
+      "exports": [
+        "parseStoragePrefix"
+      ]
+    },
+    {
+      "path": "src/features/storage/utils/isFileAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/isMissingEntry.ts"
+      ],
+      "exports": [
+        "isFileAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/utils/isMissingEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isMissingEntry"
+      ]
+    },
+    {
+      "path": "src/features/storage/utils/runGuardedAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/storageFailure.ts"
+      ],
+      "exports": [
+        "runGuardedAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/utils/sidecarPath.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "sidecarPath"
+      ]
+    },
+    {
+      "path": "src/features/storage/utils/storageFailure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "storageFailure"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "createFsStorageAdapter",
+        "FsStorageAdapterConfig"
+      ]
+    },
+    {
+      "path": "src/types/fsStorage.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "FsStorageAdapterConfig",
+        "FsStorageContext",
+        "FsStorageFailure",
+        "StorageLocation",
+        "StorageLocationInput"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "createFsStorageAdapter",
+      "title": null,
+      "description": "Create a MediaStorageAdapter that stores objects as files below a root directory.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "FsStorageAdapterConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: FsStorageAdapterConfig) => MediaStorageAdapter",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "FsStorageAdapterConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "MediaStorageAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FsStorageAdapterConfig",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/fsStorage.ts",
+      "sourceLocation": {
+        "filePath": "src/types/fsStorage.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "publicBaseUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rootDir",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "storageId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "collectObjectPathsAsync",
+      "description": "Collect the \"/\"-separated paths of all regular files below a directory; links are skipped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/collectObjectPathsAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "confineObjectPathAsync",
+      "description": "Join validated segments onto the real root and reject any existing symlink on the way.\n\nSegments are already free of traversal. Components that do not exist yet are created later as\nplain directories, so only existing components can redirect a path out of the root.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "inspectComponentsAsync",
+      "description": "Walk the existing components of a path and fail on the first symlink.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFsStorageAdapter",
+      "description": "Create a MediaStorageAdapter that stores objects as files below a root directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "derivePublicUrl",
+      "description": "Derive the public URL of an object without touching the filesystem.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeConfig",
+      "description": "Validate the configuration once, before any filesystem operation uses it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHttpUrl",
+      "description": "Report whether a string is an absolute http or https URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "bytes",
+      "description": "Encode text as upload bytes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "line": 17,
+        "column": 14
+      }
+    },
+    {
+      "name": "errorCode",
+      "description": "Return the error code of a failed result, or undefined for a successful one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "useFsFixture",
+      "description": "Provide a fresh temporary root and adapter for every test and remove it afterwards.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "seedObjects",
+      "description": "Upload one small text object per path into the \"media\" bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "listObjectsAsync",
+      "description": "List the objects of a bucket in ascending path order.\n\nPagination is keyset based: the opaque cursor encodes the last returned path, so concurrent\nuploads and removals never cause an object to be skipped or repeated within a stable range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareCodeUnits",
+      "description": "Order strings by UTF-16 code units so that pagination order is locale independent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLimit",
+      "description": "Validate the requested page size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "encodeCursor",
+      "description": "Encode the last returned path as an opaque cursor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "readCursor",
+      "description": "Decode a cursor into the path after which listing resumes; empty means from the start.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "openRootAsync",
+      "description": "Resolve the real root directory, optionally creating it; null means it does not exist.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/openRootAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "readObjectMetadataAsync",
+      "description": "Describe one stored object from its file stats and persisted content type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readObjectMetadataAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSidecarContentTypeAsync",
+      "description": "Read the persisted content type of an object, if any.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "removeObjectAsync",
+      "description": "Delete one object; removing an object that does not exist succeeds, so removal is idempotent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "removeSidecarAsync",
+      "description": "Remove the metadata of an object; a missing file is not an error.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/removeSidecarAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveObjectAsync",
+      "description": "Resolve an existing object to its public URL; signed access is not supported.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "uploadObjectAsync",
+      "description": "Store one object atomically.\n\nWithout `upsert` an existing object is never replaced; with `upsert` it is replaced as a whole.\nReaders never observe a partially written object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "publishAsync",
+      "description": "Move a staged file to its final path, refusing to replace an existing object unless asked.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeSidecarAsync",
+      "description": "Persist the content type of an object, or drop stale metadata when there is none.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/writeSidecarAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "buildPublicUrl",
+      "description": "Derive the public URL of an object from the configured base URL; no signing is involved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/buildPublicUrl.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseStorageLocation",
+      "description": "Validate a bucket and object path so that it can only address a confined, portable file.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStorageLocation.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "splitPath",
+      "description": "Split an object path into safe segments, or return null when any segment is unsafe.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStorageLocation.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSafeSegment",
+      "description": "Check one path segment against traversal, reserved characters, and length limits.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStorageLocation.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "isReservedCharacter",
+      "description": "Report characters that are path separators, drive markers, or control codes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStorageLocation.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseStoragePrefix",
+      "description": "Validate a list prefix; it may end in a partial segment but never escapes its bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStoragePrefix.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasControlCharacter",
+      "description": "Report whether a string contains ASCII control characters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStoragePrefix.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidPrefix",
+      "description": "Build the failure for an unsafe list prefix.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/domain/parseStoragePrefix.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFileAsync",
+      "description": "Report whether a regular file exists at the path; links and directories are not objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/isFileAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMissingEntry",
+      "description": "Report whether a thrown value is a filesystem \"no such file or directory\" error.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/isMissingEntry.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "runGuardedAsync",
+      "description": "Run a storage operation and convert thrown filesystem errors into failed results.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/runGuardedAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "readErrorCode",
+      "description": "Read the errno-style code of a thrown value, if it has one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/runGuardedAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "sidecarPath",
+      "description": "Resolve the metadata file that belongs to one object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/sidecarPath.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "storageFailure",
+      "description": "Build a failed storage result with a stable error code.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/storageFailure.ts",
+        "line": 4,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createFsStorageAdapter",
+      "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+      "symbolName": "createFsStorageAdapter",
+      "description": "Create a MediaStorageAdapter that stores objects as files below a root directory.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/collectObjectPathsAsync.ts",
+        "toPath": "src/features/storage/utils/isMissingEntry.ts",
+        "sourcePath": "src/features/storage/adapters/collectObjectPathsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "toPath": "src/features/storage/utils/isMissingEntry.ts",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/domain/buildPublicUrl.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/domain/parseStoragePrefix.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/utils/runGuardedAsync.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/adapters/collectObjectPathsAsync.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/adapters/openRootAsync.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toPath": "src/features/storage/adapters/readObjectMetadataAsync.ts",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/openRootAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/openRootAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/openRootAsync.ts",
+        "toPath": "src/features/storage/utils/isMissingEntry.ts",
+        "sourcePath": "src/features/storage/adapters/openRootAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectMetadataAsync.ts",
+        "toPath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+        "toPath": "src/features/storage/utils/isMissingEntry.ts",
+        "sourcePath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+        "toPath": "src/features/storage/utils/sidecarPath.ts",
+        "sourcePath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/features/storage/utils/isFileAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/features/storage/utils/runGuardedAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/openRootAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/removeSidecarAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeSidecarAsync.ts",
+        "toPath": "src/features/storage/utils/sidecarPath.ts",
+        "sourcePath": "src/features/storage/adapters/removeSidecarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/domain/buildPublicUrl.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/utils/isFileAsync.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/utils/runGuardedAsync.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/openRootAsync.ts",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/domain/buildPublicUrl.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/utils/isFileAsync.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/utils/runGuardedAsync.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/openRootAsync.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/writeSidecarAsync.ts",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/writeSidecarAsync.ts",
+        "toPath": "src/features/storage/utils/sidecarPath.ts",
+        "sourcePath": "src/features/storage/adapters/writeSidecarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/domain/buildPublicUrl.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/domain/buildPublicUrl.ts"
+      },
+      {
+        "fromPath": "src/features/storage/domain/parseStorageLocation.test.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.ts"
+      },
+      {
+        "fromPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.ts"
+      },
+      {
+        "fromPath": "src/features/storage/domain/parseStoragePrefix.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/domain/parseStoragePrefix.ts"
+      },
+      {
+        "fromPath": "src/features/storage/utils/isFileAsync.ts",
+        "toPath": "src/features/storage/utils/isMissingEntry.ts",
+        "sourcePath": "src/features/storage/utils/isFileAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/utils/runGuardedAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/utils/runGuardedAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/utils/storageFailure.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/utils/storageFailure.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "collectObjectPathsAsync",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/storage/adapters/collectObjectPathsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/collectObjectPathsAsync.ts",
+        "toSymbol": "collectObjectPathsAsync",
+        "callExpression": "collectObjectPathsAsync",
+        "sourcePath": "src/features/storage/adapters/collectObjectPathsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/collectObjectPathsAsync.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/collectObjectPathsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectObjectPathsAsync",
+        "toSymbol": "isMissingEntry",
+        "callExpression": "isMissingEntry",
+        "sourcePath": "src/features/storage/adapters/collectObjectPathsAsync.ts"
+      },
+      {
+        "fromSymbol": "confineObjectPathAsync",
+        "toSymbol": "inspectComponentsAsync",
+        "callExpression": "inspectComponentsAsync",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "confineObjectPathAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectComponentsAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectComponentsAsync",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectComponentsAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectComponentsAsync",
+        "toSymbol": "isMissingEntry",
+        "callExpression": "isMissingEntry",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectComponentsAsync",
+        "toSymbol": "inspectComponentsAsync",
+        "callExpression": "inspectComponentsAsync",
+        "sourcePath": "src/features/storage/adapters/confineObjectPathAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "useFsFixture",
+        "callExpression": "useFsFixture",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "errorCode",
+        "callExpression": "errorCode",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.access.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "useFsFixture",
+        "callExpression": "useFsFixture",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "seedObjects",
+        "callExpression": "seedObjects",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts",
+        "toSymbol": "errorCode",
+        "callExpression": "errorCode",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "useFsFixture",
+        "callExpression": "useFsFixture",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "errorCode",
+        "callExpression": "errorCode",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
+      },
+      {
+        "fromSymbol": "createFsStorageAdapter",
+        "toSymbol": "normalizeConfig",
+        "callExpression": "normalizeConfig",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "uploadObjectAsync",
+        "callExpression": "uploadObjectAsync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "removeObjectAsync",
+        "callExpression": "removeObjectAsync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "publicUrl",
+        "toSymbol": "derivePublicUrl",
+        "callExpression": "derivePublicUrl",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "listObjectsAsync",
+        "callExpression": "listObjectsAsync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolveObjectAsync",
+        "callExpression": "resolveObjectAsync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "derivePublicUrl",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "derivePublicUrl",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "derivePublicUrl",
+        "toSymbol": "buildPublicUrl",
+        "callExpression": "buildPublicUrl",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeConfig",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeConfig",
+        "toSymbol": "isHttpUrl",
+        "callExpression": "isHttpUrl",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeConfig",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "useFsFixture",
+        "callExpression": "useFsFixture",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "errorCode",
+        "callExpression": "errorCode",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.upload.test.ts"
+      },
+      {
+        "fromSymbol": "useFsFixture",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "useFsFixture",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "useFsFixture",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "useFsFixture",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "seedObjects",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/features/storage/adapters/fsStorage.testSupport.ts"
+      },
+      {
+        "fromSymbol": "listObjectsAsync",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "listObjectsAsync",
+        "toSymbol": "parseStoragePrefix",
+        "callExpression": "parseStoragePrefix",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "listObjectsAsync",
+        "toSymbol": "readLimit",
+        "callExpression": "readLimit",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "listObjectsAsync",
+        "toSymbol": "readCursor",
+        "callExpression": "readCursor",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "listObjectsAsync",
+        "toSymbol": "runGuardedAsync",
+        "callExpression": "runGuardedAsync",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toSymbol": "openRootAsync",
+        "callExpression": "openRootAsync",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toSymbol": "confineObjectPathAsync",
+        "callExpression": "confineObjectPathAsync",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toSymbol": "collectObjectPathsAsync",
+        "callExpression": "collectObjectPathsAsync",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toSymbol": "readObjectMetadataAsync",
+        "callExpression": "readObjectMetadataAsync",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/listObjectsAsync.ts",
+        "toSymbol": "encodeCursor",
+        "callExpression": "encodeCursor",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "readLimit",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "readCursor",
+        "toSymbol": "encodeCursor",
+        "callExpression": "encodeCursor",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "readCursor",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/listObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "openRootAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/openRootAsync.ts"
+      },
+      {
+        "fromSymbol": "openRootAsync",
+        "toSymbol": "realpath",
+        "callExpression": "realpath",
+        "sourcePath": "src/features/storage/adapters/openRootAsync.ts"
+      },
+      {
+        "fromSymbol": "openRootAsync",
+        "toSymbol": "isMissingEntry",
+        "callExpression": "isMissingEntry",
+        "sourcePath": "src/features/storage/adapters/openRootAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectMetadataAsync",
+        "toSymbol": "stat",
+        "callExpression": "stat",
+        "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectMetadataAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectMetadataAsync",
+        "toSymbol": "readSidecarContentTypeAsync",
+        "callExpression": "readSidecarContentTypeAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readSidecarContentTypeAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts"
+      },
+      {
+        "fromSymbol": "readSidecarContentTypeAsync",
+        "toSymbol": "sidecarPath",
+        "callExpression": "sidecarPath",
+        "sourcePath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts"
+      },
+      {
+        "fromSymbol": "readSidecarContentTypeAsync",
+        "toSymbol": "isMissingEntry",
+        "callExpression": "isMissingEntry",
+        "sourcePath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts"
+      },
+      {
+        "fromSymbol": "removeObjectAsync",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "removeObjectAsync",
+        "toSymbol": "runGuardedAsync",
+        "callExpression": "runGuardedAsync",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toSymbol": "openRootAsync",
+        "callExpression": "openRootAsync",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toSymbol": "confineObjectPathAsync",
+        "callExpression": "confineObjectPathAsync",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toSymbol": "isFileAsync",
+        "callExpression": "isFileAsync",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/removeObjectAsync.ts",
+        "toSymbol": "removeSidecarAsync",
+        "callExpression": "removeSidecarAsync",
+        "sourcePath": "src/features/storage/adapters/removeObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "removeSidecarAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/removeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "removeSidecarAsync",
+        "toSymbol": "sidecarPath",
+        "callExpression": "sidecarPath",
+        "sourcePath": "src/features/storage/adapters/removeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectAsync",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectAsync",
+        "toSymbol": "runGuardedAsync",
+        "callExpression": "runGuardedAsync",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toSymbol": "openRootAsync",
+        "callExpression": "openRootAsync",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toSymbol": "confineObjectPathAsync",
+        "callExpression": "confineObjectPathAsync",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toSymbol": "isFileAsync",
+        "callExpression": "isFileAsync",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/resolveObjectAsync.ts",
+        "toSymbol": "buildPublicUrl",
+        "callExpression": "buildPublicUrl",
+        "sourcePath": "src/features/storage/adapters/resolveObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "uploadObjectAsync",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "uploadObjectAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "uploadObjectAsync",
+        "toSymbol": "runGuardedAsync",
+        "callExpression": "runGuardedAsync",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "openRootAsync",
+        "callExpression": "openRootAsync",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "confineObjectPathAsync",
+        "callExpression": "confineObjectPathAsync",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "dirname",
+        "callExpression": "dirname",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "randomUUID",
+        "callExpression": "randomUUID",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "publishAsync",
+        "callExpression": "publishAsync",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "writeSidecarAsync",
+        "callExpression": "writeSidecarAsync",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/uploadObjectAsync.ts",
+        "toSymbol": "buildPublicUrl",
+        "callExpression": "buildPublicUrl",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "rename",
+        "callExpression": "rename",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "link",
+        "callExpression": "link",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "isFileAsync",
+        "callExpression": "isFileAsync",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/uploadObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "writeSidecarAsync",
+        "toSymbol": "sidecarPath",
+        "callExpression": "sidecarPath",
+        "sourcePath": "src/features/storage/adapters/writeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "writeSidecarAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/writeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "writeSidecarAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/writeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "writeSidecarAsync",
+        "toSymbol": "dirname",
+        "callExpression": "dirname",
+        "sourcePath": "src/features/storage/adapters/writeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "writeSidecarAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/storage/adapters/writeSidecarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/domain/parseStorageLocation.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/domain/parseStorageLocation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/domain/parseStorageLocation.test.ts",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/domain/parseStorageLocation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.test.ts"
+      },
+      {
+        "fromSymbol": "parseStorageLocation",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.ts"
+      },
+      {
+        "fromSymbol": "parseStorageLocation",
+        "toSymbol": "splitPath",
+        "callExpression": "splitPath",
+        "sourcePath": "src/features/storage/domain/parseStorageLocation.ts"
+      },
+      {
+        "fromSymbol": "parseStoragePrefix",
+        "toSymbol": "hasControlCharacter",
+        "callExpression": "hasControlCharacter",
+        "sourcePath": "src/features/storage/domain/parseStoragePrefix.ts"
+      },
+      {
+        "fromSymbol": "parseStoragePrefix",
+        "toSymbol": "invalidPrefix",
+        "callExpression": "invalidPrefix",
+        "sourcePath": "src/features/storage/domain/parseStoragePrefix.ts"
+      },
+      {
+        "fromSymbol": "invalidPrefix",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/domain/parseStoragePrefix.ts"
+      },
+      {
+        "fromSymbol": "isFileAsync",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/features/storage/utils/isFileAsync.ts"
+      },
+      {
+        "fromSymbol": "isFileAsync",
+        "toSymbol": "isMissingEntry",
+        "callExpression": "isMissingEntry",
+        "sourcePath": "src/features/storage/utils/isFileAsync.ts"
+      },
+      {
+        "fromSymbol": "runGuardedAsync",
+        "toSymbol": "operation",
+        "callExpression": "operation",
+        "sourcePath": "src/features/storage/utils/runGuardedAsync.ts"
+      },
+      {
+        "fromSymbol": "runGuardedAsync",
+        "toSymbol": "readErrorCode",
+        "callExpression": "readErrorCode",
+        "sourcePath": "src/features/storage/utils/runGuardedAsync.ts"
+      },
+      {
+        "fromSymbol": "runGuardedAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/utils/runGuardedAsync.ts"
+      },
+      {
+        "fromSymbol": "sidecarPath",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/utils/sidecarPath.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createFsStorageAdapter",
+        "toType": "FsStorageAdapterConfig",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "createFsStorageAdapter",
+        "toType": "MediaStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}
