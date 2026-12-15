@@ -6,6 +6,7 @@ import type { FsStorageContext } from '../../../types/fsStorage.js';
 import { parseStorageLocation } from '../domain/parseStorageLocation.js';
 import { isFileAsync } from '../utils/isFileAsync.js';
 import { runGuardedAsync } from '../utils/runGuardedAsync.js';
+import { withObjectLockAsync } from '../utils/withObjectLockAsync.js';
 
 import { confineObjectPathAsync } from './confineObjectPathAsync.js';
 import { openRootAsync } from './openRootAsync.js';
@@ -31,10 +32,12 @@ export async function removeObjectAsync(
     const sidecar = await resolveSidecarAsync(realRoot, bucket, path);
     if (!sidecar.ok) return sidecar;
 
-    if (await isFileAsync(target.data)) {
-      await rm(target.data);
-      await removeSidecarAsync(sidecar.data);
-    }
+    await withObjectLockAsync(target.data, async () => {
+      if (await isFileAsync(target.data)) {
+        await rm(target.data);
+        await removeSidecarAsync(sidecar.data);
+      }
+    });
     return { ok: true };
   });
 }

@@ -10,6 +10,7 @@ import { buildPublicUrl } from '../domain/buildPublicUrl.js';
 import { parseStorageLocation } from '../domain/parseStorageLocation.js';
 import { runGuardedAsync } from '../utils/runGuardedAsync.js';
 import { storageFailure } from '../utils/storageFailure.js';
+import { withObjectLockAsync } from '../utils/withObjectLockAsync.js';
 
 import { confineObjectPathAsync } from './confineObjectPathAsync.js';
 import { openRootAsync } from './openRootAsync.js';
@@ -54,10 +55,12 @@ export async function uploadObjectAsync(
     const staged = await confineStagedFilesAsync(realRoot);
     if (!staged.ok) return staged;
 
-    const published = await stageAndPublishAsync(
-      { ...staged.data, sidecar: sidecar.data, target: target.data },
-      { body, contentType },
-      upsert === true,
+    const published = await withObjectLockAsync(target.data, () =>
+      stageAndPublishAsync(
+        { ...staged.data, sidecar: sidecar.data, target: target.data },
+        { body, contentType },
+        upsert === true,
+      ),
     );
     if (!published.ok) return published;
 
