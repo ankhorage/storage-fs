@@ -50,9 +50,12 @@ export async function listObjectsAsync(
       .filter((path) => path.startsWith(prefix.data) && (after.data === '' || path > after.data))
       .sort(compareCodeUnits);
     const page = matching.slice(0, limit.data);
-    const objects = await Promise.all(
+    const described = await Promise.all(
       page.map((path) => readObjectMetadataAsync(realRoot, input.bucket, path, storageId)),
     );
+    const failed = described.find((entry) => !entry.ok);
+    if (failed !== undefined) return failed;
+    const objects = described.flatMap((entry) => (entry.ok ? [entry.data] : []));
     const last = page.at(-1);
     const hasMore = matching.length > page.length && last !== undefined;
     return {

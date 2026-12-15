@@ -1,16 +1,11 @@
 import { readFile } from 'node:fs/promises';
 
 import { isMissingEntry } from '../utils/isMissingEntry.js';
-import { sidecarPath } from '../utils/sidecarPath.js';
 
-/*** Read the persisted content type of an object, if any. */
-export async function readSidecarContentTypeAsync(
-  realRoot: string,
-  bucket: string,
-  segments: readonly string[],
-): Promise<string | undefined> {
+/*** Read the persisted content type from a confined metadata file, if any. */
+export async function readSidecarContentTypeAsync(sidecar: string): Promise<string | undefined> {
   try {
-    const raw = await readFile(sidecarPath(realRoot, bucket, segments), 'utf8');
+    const raw = await readFile(sidecar, 'utf8');
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed !== 'object' || parsed === null || !('contentType' in parsed)) {
       return undefined;

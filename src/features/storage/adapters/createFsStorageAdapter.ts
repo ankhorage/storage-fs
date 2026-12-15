@@ -60,6 +60,10 @@ function normalizeConfig(config: FsStorageAdapterConfig): StorageResult<FsStorag
   if (base !== undefined && !isHttpUrl(base)) {
     return storageFailure('invalid_config', 'publicBaseUrl must be an absolute http(s) URL.');
   }
+  // Object paths are appended to the base, so a query or fragment would swallow them.
+  if (base !== undefined && /[?#]/.test(base)) {
+    return storageFailure('invalid_config', 'publicBaseUrl must not contain a query or fragment.');
+  }
   return {
     ok: true,
     data: {
