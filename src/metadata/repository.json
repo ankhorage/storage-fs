@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "adapter",
+  "title": "Ankhorage Filesystem Storage",
+  "summary": "Filesystem-backed MediaStorageAdapter for local development and self-hosted object storage.",
+  "purpose": "Provide an explicit local filesystem adapter that implements the MediaStorageAdapter contract from @ankhorage/contracts/storage.",
+  "domain": "Local filesystem object storage adapter",
+  "responsibilities": [
+    "Create a MediaStorageAdapter from a root directory and an optional public base URL.",
+    "Map upload, remove, publicUrl, list, and resolve to confined filesystem operations with stable asset references.",
+    "Reject unsupported access methods explicitly and report failures through the shared storage result shape."
+  ],
+  "boundaries": [
+    "Does not define the provider-neutral storage contract.",
+    "Does not serve files over HTTP or issue signed URLs.",
+    "Does not own Studio, Projects, or any UI behavior."
+  ],
+  "audience": [
+    "Application maintainers who want local or self-hosted object storage.",
+    "Runtime composition code that requires a configured MediaStorageAdapter."
+  ],
+  "useCases": [
+    "Store media objects below a local root directory during development.",
+    "List stored objects by prefix with cursor pagination.",
+    "Resolve stored objects to public URLs served by an external static file host."
+  ],
+  "architecture": {
+    "role": "Outbound filesystem adapter implementing the MediaStorageAdapter contract.",
+    "invariants": [
+      "Every resolved filesystem path stays inside the configured root directory.",
+      "Public URLs are derived only from the configured public base URL.",
+      "Signed access is rejected and never simulated."
+    ]
+  },
+  "constraints": {
+    "limitations": [
+      "Requires a writable local directory on a single filesystem.",
+      "Symlinks inside the root directory are never followed."
+    ]
+  }
+}
