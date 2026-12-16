@@ -4,13 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { MediaStorageAdapter, StorageResult } from '@ankhorage/contracts/storage';
+import type { StorageReadAdapter } from '@ankhorage/contracts/storage-read';
 
 import { createFsStorageAdapter } from '../../../index.js';
 
 export interface FsFixture {
   rootDir: string;
   sandbox: string;
-  storage: MediaStorageAdapter;
+  storage: MediaStorageAdapter & StorageReadAdapter;
 }
 
 /*** Encode text as upload bytes. */

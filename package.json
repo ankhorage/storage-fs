@@ -54,7 +54,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^28.7.1"
+    "@ankhorage/contracts": "^29.2.0"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.12",

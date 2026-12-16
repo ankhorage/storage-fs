@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 
 import type { MediaStorageAdapter, StorageResult } from '@ankhorage/contracts/storage';
+import type { StorageReadAdapter } from '@ankhorage/contracts/storage-read';
 
 import type { FsStorageAdapterConfig, FsStorageContext } from '../../../types/fsStorage.js';
 import { buildPublicUrl } from '../domain/buildPublicUrl.js';
@@ -8,12 +9,15 @@ import { parseStorageLocation } from '../domain/parseStorageLocation.js';
 import { storageFailure } from '../utils/storageFailure.js';
 
 import { listObjectsAsync } from './listObjectsAsync.js';
+import { readObjectAsync } from './readObjectAsync.js';
 import { removeObjectAsync } from './removeObjectAsync.js';
 import { resolveObjectAsync } from './resolveObjectAsync.js';
 import { uploadObjectAsync } from './uploadObjectAsync.js';
 
-/*** Create a MediaStorageAdapter that stores objects as files below a root directory. */
-export function createFsStorageAdapter(config: FsStorageAdapterConfig): MediaStorageAdapter {
+/*** Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory. */
+export function createFsStorageAdapter(
+  config: FsStorageAdapterConfig,
+): MediaStorageAdapter & StorageReadAdapter {
   const context = normalizeConfig(config);
   if (!context.ok) {
     const rejected = Promise.resolve(context);
@@ -23,6 +27,7 @@ export function createFsStorageAdapter(config: FsStorageAdapterConfig): MediaSto
       publicUrl: () => rejected,
       list: () => rejected,
       resolve: () => rejected,
+      read: () => rejected,
     };
   }
   const settings = context.data;
@@ -32,6 +37,7 @@ export function createFsStorageAdapter(config: FsStorageAdapterConfig): MediaSto
     publicUrl: (input) => Promise.resolve(derivePublicUrl(settings, input)),
     list: (input) => listObjectsAsync(settings, input),
     resolve: (input) => resolveObjectAsync(settings, input),
+    read: (input) => readObjectAsync(settings, input),
   };
 }
 

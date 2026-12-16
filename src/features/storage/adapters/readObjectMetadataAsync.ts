@@ -3,6 +3,8 @@ import { join } from 'node:path';
 
 import type { StorageObjectMetadata, StorageResult } from '@ankhorage/contracts/storage';
 
+import { buildEtag } from '../utils/buildEtag.js';
+
 import { readSidecarContentTypeAsync } from './readSidecarContentTypeAsync.js';
 import { resolveSidecarAsync } from './resolveSidecarAsync.js';
 
@@ -28,8 +30,7 @@ export async function readObjectMetadataAsync(
       sizeBytes: stats.size,
       createdAt: new Date(createdAtMs).toISOString(),
       updatedAt: stats.mtime.toISOString(),
-      // Weak validator: it changes whenever the size or modification time changes.
-      etag: `W/"${stats.size}-${Math.trunc(stats.mtimeMs)}"`,
+      etag: buildEtag(stats.size, stats.mtimeMs),
     },
   };
 }
