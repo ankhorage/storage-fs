@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, stat, symlink, writeFile } from 'node:fs/prom
 import { join } from 'node:path';
 
 import { createFsStorageAdapter } from '../../../index.js';
+import { withObjectLockAsync } from '../utils/withObjectLockAsync.js';
 
 import { bytes, errorCode, useFsFixture } from './fsStorage.testSupport.js';
 
@@ -187,5 +188,33 @@ describe('read safety', () => {
   test('reports an invalid configuration on read like every other operation', async () => {
     const broken = createFsStorageAdapter({ rootDir: '' });
     expect(errorCode(await broken.read({ bucket: 'media', path: 'a.txt' }))).toBe('invalid_config');
+  });
+});
+
+describe('read concurrency', () => {
+  test('waits for the per-object operation boundary before returning body and metadata', async () => {
+    await fixture.storage.upload({
+      bucket: 'media',
+      path: 'a.txt',
+      body: bytes('before'),
+      contentType: 'text/before',
+    });
+    const gate = Promise.withResolvers<void>();
+    const file = join(fixture.rootDir, 'media', 'a.txt');
+    const held = withObjectLockAsync(file, async () => await gate.promise);
+    let settled = false;
+    const reading = fixture.storage.read({ bucket: 'media', path: 'a.txt' }).then((result) => {
+      settled = true;
+      return result;
+    });
+
+    await Promise.resolve();
+    expect(settled).toBe(false);
+    gate.resolve();
+    await held;
+
+    const result = await reading;
+    expect(result.ok && result.data.body).toEqual(bytes('before'));
+    expect(result.ok && result.data.contentType).toBe('text/before');
   });
 });

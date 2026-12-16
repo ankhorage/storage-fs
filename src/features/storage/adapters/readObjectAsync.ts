@@ -5,6 +5,7 @@ import type { FsStorageContext } from '../../../types/fsStorage.js';
 import { parseStorageLocation } from '../domain/parseStorageLocation.js';
 import { runGuardedAsync } from '../utils/runGuardedAsync.js';
 import { storageFailure } from '../utils/storageFailure.js';
+import { withObjectLockAsync } from '../utils/withObjectLockAsync.js';
 
 import { confineObjectPathAsync } from './confineObjectPathAsync.js';
 import { openRootAsync } from './openRootAsync.js';
@@ -34,25 +35,27 @@ export async function readObjectAsync(
     const target = await confineObjectPathAsync(realRoot, [bucket, ...segments]);
     if (!target.ok) return target;
 
-    const content = await readFileBytesAsync(target.data, limit.data);
-    if (!content.ok) return content;
-    // Metadata is only needed once the object itself has been read successfully.
-    const sidecar = await resolveSidecarAsync(realRoot, bucket, path);
-    if (!sidecar.ok) return sidecar;
-    const contentType = await readSidecarContentTypeAsync(sidecar.data);
-    const { body, etag } = content.data;
-    return {
-      ok: true,
-      data: {
-        ...(storageId === undefined ? {} : { storageId }),
-        bucket,
-        path,
-        body,
-        sizeBytes: body.byteLength,
-        ...(contentType === undefined ? {} : { contentType }),
-        etag,
-      },
-    };
+    return await withObjectLockAsync(target.data, async () => {
+      const content = await readFileBytesAsync(realRoot, target.data, limit.data);
+      if (!content.ok) return content;
+      // Metadata is only needed once the object itself has been read successfully.
+      const sidecar = await resolveSidecarAsync(realRoot, bucket, path);
+      if (!sidecar.ok) return sidecar;
+      const contentType = await readSidecarContentTypeAsync(sidecar.data);
+      const { body, etag } = content.data;
+      return {
+        ok: true,
+        data: {
+          ...(storageId === undefined ? {} : { storageId }),
+          bucket,
+          path,
+          body,
+          sizeBytes: body.byteLength,
+          ...(contentType === undefined ? {} : { contentType }),
+          etag,
+        },
+      };
+    });
   });
 }
 

@@ -3,19 +3,20 @@
 const queues = new Map<string, Promise<unknown>>();
 
 /***
- * Run one mutation of an object after all earlier mutations of the same object have settled.
+ * Run one object operation after all earlier operations of the same object have settled.
  *
  * Body and metadata of an object are written by several steps. Serializing upload and remove per
  * object keeps those steps of different calls from interleaving, so a rollback can never overwrite
- * the result of another mutation. The lock is process-local, which is the supported concurrency
- * boundary; reads stay lock-free.
+ * the result of another mutation. Reads join the same queue, so their body and metadata describe
+ * one completed adapter operation. The lock is process-local, which is the supported concurrency
+ * boundary.
  */
 export async function withObjectLockAsync<TResult>(
   key: string,
-  mutation: () => Promise<TResult>,
+  operation: () => Promise<TResult>,
 ): Promise<TResult> {
   const earlier = queues.get(key) ?? Promise.resolve();
-  const run = earlier.then(mutation);
+  const run = earlier.then(operation);
   const settled = run.then(
     () => undefined,
     () => undefined,
