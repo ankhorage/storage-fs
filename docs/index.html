@@ -173,6 +173,16 @@
       <small>4 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/storage/adapters/readFileBytesAsync.ts">
+      src/features/storage/adapters/readFileBytesAsync.ts
+      <small>7 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/storage/adapters/readObjectAsync.ts">
+      src/features/storage/adapters/readObjectAsync.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/storage/adapters/readObjectMetadataAsync.ts">
       src/features/storage/adapters/readObjectMetadataAsync.ts
       <small>1 function</small>
@@ -223,6 +233,11 @@
       <small>3 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/storage/utils/buildEtag.ts">
+      src/features/storage/utils/buildEtag.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/storage/utils/isFileAsync.ts">
       src/features/storage/utils/isFileAsync.ts
       <small>1 function</small>
@@ -269,7 +284,7 @@
       <div class="summary">
         <div><strong>2</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>33</strong><span class="muted">modules</span></div>
+        <div><strong>38</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -312,15 +327,20 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/fsStorage.testSupport.ts</code>, <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/storage/adapters/createFsStorageAdapter.read.test.ts src/features/storage/adapters/fsStorage.testSupport.ts src/features/storage/utils/withObjectLockAsync.ts src/index.ts">
+    <h3>src/features/storage/adapters/createFsStorageAdapter.read.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/fsStorage.testSupport.ts</code>, <code>src/features/storage/utils/withObjectLockAsync.ts</code>, <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/storage/adapters/createFsStorageAdapter.safety.test.ts src/features/storage/adapters/fsStorage.testSupport.ts src/index.ts">
     <h3>src/features/storage/adapters/createFsStorageAdapter.safety.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/fsStorage.testSupport.ts</code>, <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/features/storage/adapters/createFsStorageAdapter.ts src/features/storage/adapters/listObjectsAsync.ts src/features/storage/adapters/removeObjectAsync.ts src/features/storage/adapters/resolveObjectAsync.ts src/features/storage/adapters/uploadObjectAsync.ts src/features/storage/domain/buildPublicUrl.ts src/features/storage/domain/parseStorageLocation.ts src/features/storage/utils/storageFailure.ts src/types/fsStorage.ts createFsStorageAdapter">
+  </article><article class="item" data-search="src/features/storage/adapters/createFsStorageAdapter.ts src/features/storage/adapters/listObjectsAsync.ts src/features/storage/adapters/readObjectAsync.ts src/features/storage/adapters/removeObjectAsync.ts src/features/storage/adapters/resolveObjectAsync.ts src/features/storage/adapters/uploadObjectAsync.ts src/features/storage/domain/buildPublicUrl.ts src/features/storage/domain/parseStorageLocation.ts src/features/storage/utils/storageFailure.ts src/types/fsStorage.ts createFsStorageAdapter">
     <h3>src/features/storage/adapters/createFsStorageAdapter.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/listObjectsAsync.ts</code>, <code>src/features/storage/adapters/removeObjectAsync.ts</code>, <code>src/features/storage/adapters/resolveObjectAsync.ts</code>, <code>src/features/storage/adapters/uploadObjectAsync.ts</code>, <code>src/features/storage/domain/buildPublicUrl.ts</code>, <code>src/features/storage/domain/parseStorageLocation.ts</code>, <code>src/features/storage/utils/storageFailure.ts</code>, <code>src/types/fsStorage.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/listObjectsAsync.ts</code>, <code>src/features/storage/adapters/readObjectAsync.ts</code>, <code>src/features/storage/adapters/removeObjectAsync.ts</code>, <code>src/features/storage/adapters/resolveObjectAsync.ts</code>, <code>src/features/storage/adapters/uploadObjectAsync.ts</code>, <code>src/features/storage/domain/buildPublicUrl.ts</code>, <code>src/features/storage/domain/parseStorageLocation.ts</code>, <code>src/features/storage/utils/storageFailure.ts</code>, <code>src/types/fsStorage.ts</code></p>
     <p><strong>Exports:</strong> <code>createFsStorageAdapter</code></p>
   </article><article class="item" data-search="src/features/storage/adapters/createFsStorageAdapter.upload.test.ts src/features/storage/adapters/fsStorage.testSupport.ts src/index.ts">
     <h3>src/features/storage/adapters/createFsStorageAdapter.upload.test.ts</h3>
@@ -347,10 +367,25 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/storage/utils/isFileAsync.ts</code>, <code>src/features/storage/utils/storageFailure.ts</code></p>
     <p><strong>Exports:</strong> <code>PublishFiles</code>, <code>publishObjectAsync</code></p>
-  </article><article class="item" data-search="src/features/storage/adapters/readObjectMetadataAsync.ts src/features/storage/adapters/readSidecarContentTypeAsync.ts src/features/storage/adapters/resolveSidecarAsync.ts readObjectMetadataAsync">
+  </article><article class="item" data-search="src/features/storage/adapters/readFileBytesAsync.test.ts src/features/storage/adapters/fsStorage.testSupport.ts src/features/storage/adapters/readFileBytesAsync.ts">
+    <h3>src/features/storage/adapters/readFileBytesAsync.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/fsStorage.testSupport.ts</code>, <code>src/features/storage/adapters/readFileBytesAsync.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/storage/adapters/readFileBytesAsync.ts src/features/storage/utils/buildEtag.ts src/features/storage/utils/isMissingEntry.ts src/features/storage/utils/storageFailure.ts src/types/fsStorage.ts readFileBytesAsync">
+    <h3>src/features/storage/adapters/readFileBytesAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/storage/utils/buildEtag.ts</code>, <code>src/features/storage/utils/isMissingEntry.ts</code>, <code>src/features/storage/utils/storageFailure.ts</code>, <code>src/types/fsStorage.ts</code></p>
+    <p><strong>Exports:</strong> <code>readFileBytesAsync</code></p>
+  </article><article class="item" data-search="src/features/storage/adapters/readObjectAsync.ts src/features/storage/adapters/confineObjectPathAsync.ts src/features/storage/adapters/openRootAsync.ts src/features/storage/adapters/readFileBytesAsync.ts src/features/storage/adapters/readSidecarContentTypeAsync.ts src/features/storage/adapters/resolveSidecarAsync.ts src/features/storage/domain/parseStorageLocation.ts src/features/storage/utils/runGuardedAsync.ts src/features/storage/utils/storageFailure.ts src/features/storage/utils/withObjectLockAsync.ts src/types/fsStorage.ts readObjectAsync">
+    <h3>src/features/storage/adapters/readObjectAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/confineObjectPathAsync.ts</code>, <code>src/features/storage/adapters/openRootAsync.ts</code>, <code>src/features/storage/adapters/readFileBytesAsync.ts</code>, <code>src/features/storage/adapters/readSidecarContentTypeAsync.ts</code>, <code>src/features/storage/adapters/resolveSidecarAsync.ts</code>, <code>src/features/storage/domain/parseStorageLocation.ts</code>, <code>src/features/storage/utils/runGuardedAsync.ts</code>, <code>src/features/storage/utils/storageFailure.ts</code>, <code>src/features/storage/utils/withObjectLockAsync.ts</code>, <code>src/types/fsStorage.ts</code></p>
+    <p><strong>Exports:</strong> <code>readObjectAsync</code></p>
+  </article><article class="item" data-search="src/features/storage/adapters/readObjectMetadataAsync.ts src/features/storage/adapters/readSidecarContentTypeAsync.ts src/features/storage/adapters/resolveSidecarAsync.ts src/features/storage/utils/buildEtag.ts readObjectMetadataAsync">
     <h3>src/features/storage/adapters/readObjectMetadataAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/readSidecarContentTypeAsync.ts</code>, <code>src/features/storage/adapters/resolveSidecarAsync.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/storage/adapters/readSidecarContentTypeAsync.ts</code>, <code>src/features/storage/adapters/resolveSidecarAsync.ts</code>, <code>src/features/storage/utils/buildEtag.ts</code></p>
     <p><strong>Exports:</strong> <code>readObjectMetadataAsync</code></p>
   </article><article class="item" data-search="src/features/storage/adapters/readSidecarContentTypeAsync.ts src/features/storage/utils/isMissingEntry.ts readSidecarContentTypeAsync">
     <h3>src/features/storage/adapters/readSidecarContentTypeAsync.ts</h3>
@@ -402,6 +437,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/storage/utils/storageFailure.ts</code></p>
     <p><strong>Exports:</strong> <code>parseStoragePrefix</code></p>
+  </article><article class="item" data-search="src/features/storage/utils/buildEtag.ts buildEtag">
+    <h3>src/features/storage/utils/buildEtag.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>buildEtag</code></p>
   </article><article class="item" data-search="src/features/storage/utils/isFileAsync.ts src/features/storage/utils/isMissingEntry.ts isFileAsync">
     <h3>src/features/storage/utils/isFileAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -454,17 +494,17 @@
       
             <section>
               <h3>src/features/storage/adapters/createFsStorageAdapter.ts</h3>
-              <article class="item" id="symbol-createfsstorageadapter" data-search="createFsStorageAdapter  function src/features/storage/adapters/createFsStorageAdapter.ts Create a MediaStorageAdapter that stores objects as files below a root directory. FsStorageAdapterConfig (config: FsStorageAdapterConfig) =&gt; MediaStorageAdapter">
+              <article class="item" id="symbol-createfsstorageadapter" data-search="createFsStorageAdapter  function src/features/storage/adapters/createFsStorageAdapter.ts Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory. FsStorageAdapterConfig (config: FsStorageAdapterConfig) =&gt; MediaStorageAdapter &amp; StorageReadAdapter">
     <h4>createFsStorageAdapter</h4>
     
-    <p class="muted">function • <code>src/features/storage/adapters/createFsStorageAdapter.ts:16:1</code></p>
-    <p>Create a MediaStorageAdapter that stores objects as files below a root directory.</p>
+    <p class="muted">function • <code>src/features/storage/adapters/createFsStorageAdapter.ts:18:1</code></p>
+    <p>Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FsStorageAdapterConfig</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(config: FsStorageAdapterConfig) =&gt; MediaStorageAdapter</pre>
+        <pre>(config: FsStorageAdapterConfig) =&gt; MediaStorageAdapter &amp; StorageReadAdapter</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -476,7 +516,7 @@
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>MediaStorageAdapter</code></p>
+        <p><strong>Returns:</strong> <code>MediaStorageAdapter &amp; StorageReadAdapter</code></p>
       </div>
     
   </article>
@@ -555,6 +595,11 @@
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_index_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.read.test.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.safety.test.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
@@ -562,6 +607,7 @@
   module_src_features_storage_adapters_createFsStorageAdapter_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_listObjectsAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_readObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_removeObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_resolveObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_uploadObjectAsync_ts
@@ -595,10 +641,33 @@
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_publishObjectAsync_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_isFileAsync_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts[&quot;src/features/storage/adapters/readFileBytesAsync.test.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readFileBytesAsync_test_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts[&quot;src/features/storage/adapters/readFileBytesAsync.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_types_fsStorage_ts
+  module_src_features_storage_adapters_readObjectAsync_ts[&quot;src/features/storage/adapters/readObjectAsync.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readObjectAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_confineObjectPathAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_openRootAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_domain_parseStorageLocation_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_runGuardedAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_types_fsStorage_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts[&quot;src/features/storage/adapters/readObjectMetadataAsync.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readObjectMetadataAsync_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts[&quot;src/features/storage/adapters/readSidecarContentTypeAsync.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
@@ -654,6 +723,8 @@
   module_src_features_storage_domain_parseStoragePrefix_ts[&quot;src/features/storage/domain/parseStoragePrefix.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_domain_parseStoragePrefix_ts
   module_src_features_storage_domain_parseStoragePrefix_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_utils_buildEtag_ts[&quot;src/features/storage/utils/buildEtag.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_utils_buildEtag_ts
   module_src_features_storage_utils_isFileAsync_ts[&quot;src/features/storage/utils/isFileAsync.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_utils_isFileAsync_ts
   module_src_features_storage_utils_isFileAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
@@ -705,6 +776,11 @@
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_index_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.read.test.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.safety.test.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
@@ -712,6 +788,7 @@
   module_src_features_storage_adapters_createFsStorageAdapter_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_createFsStorageAdapter_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_listObjectsAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_readObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_removeObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_resolveObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_uploadObjectAsync_ts
@@ -745,10 +822,33 @@
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_publishObjectAsync_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_isFileAsync_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts[&quot;src/features/storage/adapters/readFileBytesAsync.test.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readFileBytesAsync_test_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts[&quot;src/features/storage/adapters/readFileBytesAsync.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_types_fsStorage_ts
+  module_src_features_storage_adapters_readObjectAsync_ts[&quot;src/features/storage/adapters/readObjectAsync.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readObjectAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_confineObjectPathAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_openRootAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_domain_parseStorageLocation_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_runGuardedAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_types_fsStorage_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts[&quot;src/features/storage/adapters/readObjectMetadataAsync.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readObjectMetadataAsync_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts[&quot;src/features/storage/adapters/readSidecarContentTypeAsync.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
@@ -804,6 +904,8 @@
   module_src_features_storage_domain_parseStoragePrefix_ts[&quot;src/features/storage/domain/parseStoragePrefix.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_domain_parseStoragePrefix_ts
   module_src_features_storage_domain_parseStoragePrefix_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_utils_buildEtag_ts[&quot;src/features/storage/utils/buildEtag.ts&quot;]
+  package__ankhorage_storage_fs -.-&gt; module_src_features_storage_utils_buildEtag_ts
   module_src_features_storage_utils_isFileAsync_ts[&quot;src/features/storage/utils/isFileAsync.ts&quot;]
   package__ankhorage_storage_fs -.-&gt; module_src_features_storage_utils_isFileAsync_ts
   module_src_features_storage_utils_isFileAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
@@ -837,6 +939,7 @@
   module_src_features_storage_adapters_createFsStorageAdapter_concurrency_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.concurrency.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_integrity_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.integrity.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.list.test.ts&quot;]
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.read.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.safety.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_upload_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.upload.test.ts&quot;]
@@ -844,6 +947,9 @@
   module_src_features_storage_adapters_listObjectsAsync_ts[&quot;src/features/storage/adapters/listObjectsAsync.ts&quot;]
   module_src_features_storage_adapters_openRootAsync_ts[&quot;src/features/storage/adapters/openRootAsync.ts&quot;]
   module_src_features_storage_adapters_publishObjectAsync_ts[&quot;src/features/storage/adapters/publishObjectAsync.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts[&quot;src/features/storage/adapters/readFileBytesAsync.test.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_ts[&quot;src/features/storage/adapters/readFileBytesAsync.ts&quot;]
+  module_src_features_storage_adapters_readObjectAsync_ts[&quot;src/features/storage/adapters/readObjectAsync.ts&quot;]
   module_src_features_storage_adapters_readObjectMetadataAsync_ts[&quot;src/features/storage/adapters/readObjectMetadataAsync.ts&quot;]
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts[&quot;src/features/storage/adapters/readSidecarContentTypeAsync.ts&quot;]
   module_src_features_storage_adapters_removeObjectAsync_ts[&quot;src/features/storage/adapters/removeObjectAsync.ts&quot;]
@@ -855,6 +961,7 @@
   module_src_features_storage_domain_parseStorageLocation_test_ts[&quot;src/features/storage/domain/parseStorageLocation.test.ts&quot;]
   module_src_features_storage_domain_parseStorageLocation_ts[&quot;src/features/storage/domain/parseStorageLocation.ts&quot;]
   module_src_features_storage_domain_parseStoragePrefix_ts[&quot;src/features/storage/domain/parseStoragePrefix.ts&quot;]
+  module_src_features_storage_utils_buildEtag_ts[&quot;src/features/storage/utils/buildEtag.ts&quot;]
   module_src_features_storage_utils_isFileAsync_ts[&quot;src/features/storage/utils/isFileAsync.ts&quot;]
   module_src_features_storage_utils_isMissingEntry_ts[&quot;src/features/storage/utils/isMissingEntry.ts&quot;]
   module_src_features_storage_utils_runGuardedAsync_ts[&quot;src/features/storage/utils/runGuardedAsync.ts&quot;]
@@ -875,9 +982,13 @@
   module_src_features_storage_adapters_createFsStorageAdapter_integrity_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_index_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_listObjectsAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_readObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_removeObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_resolveObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_uploadObjectAsync_ts
@@ -901,8 +1012,25 @@
   module_src_features_storage_adapters_openRootAsync_ts --&gt; module_src_types_fsStorage_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_isFileAsync_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_types_fsStorage_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_confineObjectPathAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_openRootAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_domain_parseStorageLocation_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_runGuardedAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_types_fsStorage_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
   module_src_features_storage_adapters_removeObjectAsync_ts --&gt; module_src_features_storage_adapters_confineObjectPathAsync_ts
   module_src_features_storage_adapters_removeObjectAsync_ts --&gt; module_src_features_storage_adapters_openRootAsync_ts
@@ -952,6 +1080,7 @@
   module_src_features_storage_adapters_createFsStorageAdapter_concurrency_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.concurrency.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_integrity_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.integrity.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.list.test.ts&quot;]
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.read.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.safety.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_upload_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.upload.test.ts&quot;]
@@ -959,6 +1088,9 @@
   module_src_features_storage_adapters_listObjectsAsync_ts[&quot;src/features/storage/adapters/listObjectsAsync.ts&quot;]
   module_src_features_storage_adapters_openRootAsync_ts[&quot;src/features/storage/adapters/openRootAsync.ts&quot;]
   module_src_features_storage_adapters_publishObjectAsync_ts[&quot;src/features/storage/adapters/publishObjectAsync.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts[&quot;src/features/storage/adapters/readFileBytesAsync.test.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_ts[&quot;src/features/storage/adapters/readFileBytesAsync.ts&quot;]
+  module_src_features_storage_adapters_readObjectAsync_ts[&quot;src/features/storage/adapters/readObjectAsync.ts&quot;]
   module_src_features_storage_adapters_readObjectMetadataAsync_ts[&quot;src/features/storage/adapters/readObjectMetadataAsync.ts&quot;]
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts[&quot;src/features/storage/adapters/readSidecarContentTypeAsync.ts&quot;]
   module_src_features_storage_adapters_removeObjectAsync_ts[&quot;src/features/storage/adapters/removeObjectAsync.ts&quot;]
@@ -970,6 +1102,7 @@
   module_src_features_storage_domain_parseStorageLocation_test_ts[&quot;src/features/storage/domain/parseStorageLocation.test.ts&quot;]
   module_src_features_storage_domain_parseStorageLocation_ts[&quot;src/features/storage/domain/parseStorageLocation.ts&quot;]
   module_src_features_storage_domain_parseStoragePrefix_ts[&quot;src/features/storage/domain/parseStoragePrefix.ts&quot;]
+  module_src_features_storage_utils_buildEtag_ts[&quot;src/features/storage/utils/buildEtag.ts&quot;]
   module_src_features_storage_utils_isFileAsync_ts[&quot;src/features/storage/utils/isFileAsync.ts&quot;]
   module_src_features_storage_utils_isMissingEntry_ts[&quot;src/features/storage/utils/isMissingEntry.ts&quot;]
   module_src_features_storage_utils_runGuardedAsync_ts[&quot;src/features/storage/utils/runGuardedAsync.ts&quot;]
@@ -990,9 +1123,13 @@
   module_src_features_storage_adapters_createFsStorageAdapter_integrity_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts --&gt; module_src_index_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts --&gt; module_src_index_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_listObjectsAsync_ts
+  module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_readObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_removeObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_resolveObjectAsync_ts
   module_src_features_storage_adapters_createFsStorageAdapter_ts --&gt; module_src_features_storage_adapters_uploadObjectAsync_ts
@@ -1016,8 +1153,25 @@
   module_src_features_storage_adapters_openRootAsync_ts --&gt; module_src_types_fsStorage_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_isFileAsync_ts
   module_src_features_storage_adapters_publishObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_fsStorage_testSupport_ts
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readFileBytesAsync_ts --&gt; module_src_types_fsStorage_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_confineObjectPathAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_openRootAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readFileBytesAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_domain_parseStorageLocation_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_runGuardedAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_storageFailure_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_features_storage_utils_withObjectLockAsync_ts
+  module_src_features_storage_adapters_readObjectAsync_ts --&gt; module_src_types_fsStorage_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_readSidecarContentTypeAsync_ts
   module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_adapters_resolveSidecarAsync_ts
+  module_src_features_storage_adapters_readObjectMetadataAsync_ts --&gt; module_src_features_storage_utils_buildEtag_ts
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts --&gt; module_src_features_storage_utils_isMissingEntry_ts
   module_src_features_storage_adapters_removeObjectAsync_ts --&gt; module_src_features_storage_adapters_confineObjectPathAsync_ts
   module_src_features_storage_adapters_removeObjectAsync_ts --&gt; module_src_features_storage_adapters_openRootAsync_ts
@@ -1069,6 +1223,7 @@
   module_src_features_storage_adapters_createFsStorageAdapter_concurrency_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.concurrency.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_integrity_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.integrity.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.list.test.ts&quot;]
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.read.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.safety.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_upload_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.upload.test.ts&quot;]
@@ -1076,6 +1231,9 @@
   module_src_features_storage_adapters_listObjectsAsync_ts[&quot;src/features/storage/adapters/listObjectsAsync.ts&quot;]
   module_src_features_storage_adapters_openRootAsync_ts[&quot;src/features/storage/adapters/openRootAsync.ts&quot;]
   module_src_features_storage_adapters_publishObjectAsync_ts[&quot;src/features/storage/adapters/publishObjectAsync.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts[&quot;src/features/storage/adapters/readFileBytesAsync.test.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_ts[&quot;src/features/storage/adapters/readFileBytesAsync.ts&quot;]
+  module_src_features_storage_adapters_readObjectAsync_ts[&quot;src/features/storage/adapters/readObjectAsync.ts&quot;]
   module_src_features_storage_adapters_readObjectMetadataAsync_ts[&quot;src/features/storage/adapters/readObjectMetadataAsync.ts&quot;]
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts[&quot;src/features/storage/adapters/readSidecarContentTypeAsync.ts&quot;]
   module_src_features_storage_adapters_removeObjectAsync_ts[&quot;src/features/storage/adapters/removeObjectAsync.ts&quot;]
@@ -1087,6 +1245,7 @@
   module_src_features_storage_domain_parseStorageLocation_test_ts[&quot;src/features/storage/domain/parseStorageLocation.test.ts&quot;]
   module_src_features_storage_domain_parseStorageLocation_ts[&quot;src/features/storage/domain/parseStorageLocation.ts&quot;]
   module_src_features_storage_domain_parseStoragePrefix_ts[&quot;src/features/storage/domain/parseStoragePrefix.ts&quot;]
+  module_src_features_storage_utils_buildEtag_ts[&quot;src/features/storage/utils/buildEtag.ts&quot;]
   module_src_features_storage_utils_isFileAsync_ts[&quot;src/features/storage/utils/isFileAsync.ts&quot;]
   module_src_features_storage_utils_isMissingEntry_ts[&quot;src/features/storage/utils/isMissingEntry.ts&quot;]
   module_src_features_storage_utils_runGuardedAsync_ts[&quot;src/features/storage/utils/runGuardedAsync.ts&quot;]
@@ -1111,6 +1270,7 @@
   module_src_features_storage_adapters_createFsStorageAdapter_concurrency_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.concurrency.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_integrity_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.integrity.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_list_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.list.test.ts&quot;]
+  module_src_features_storage_adapters_createFsStorageAdapter_read_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.read.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_safety_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.safety.test.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.ts&quot;]
   module_src_features_storage_adapters_createFsStorageAdapter_upload_test_ts[&quot;src/features/storage/adapters/createFsStorageAdapter.upload.test.ts&quot;]
@@ -1118,6 +1278,9 @@
   module_src_features_storage_adapters_listObjectsAsync_ts[&quot;src/features/storage/adapters/listObjectsAsync.ts&quot;]
   module_src_features_storage_adapters_openRootAsync_ts[&quot;src/features/storage/adapters/openRootAsync.ts&quot;]
   module_src_features_storage_adapters_publishObjectAsync_ts[&quot;src/features/storage/adapters/publishObjectAsync.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_test_ts[&quot;src/features/storage/adapters/readFileBytesAsync.test.ts&quot;]
+  module_src_features_storage_adapters_readFileBytesAsync_ts[&quot;src/features/storage/adapters/readFileBytesAsync.ts&quot;]
+  module_src_features_storage_adapters_readObjectAsync_ts[&quot;src/features/storage/adapters/readObjectAsync.ts&quot;]
   module_src_features_storage_adapters_readObjectMetadataAsync_ts[&quot;src/features/storage/adapters/readObjectMetadataAsync.ts&quot;]
   module_src_features_storage_adapters_readSidecarContentTypeAsync_ts[&quot;src/features/storage/adapters/readSidecarContentTypeAsync.ts&quot;]
   module_src_features_storage_adapters_removeObjectAsync_ts[&quot;src/features/storage/adapters/removeObjectAsync.ts&quot;]
@@ -1129,6 +1292,7 @@
   module_src_features_storage_domain_parseStorageLocation_test_ts[&quot;src/features/storage/domain/parseStorageLocation.test.ts&quot;]
   module_src_features_storage_domain_parseStorageLocation_ts[&quot;src/features/storage/domain/parseStorageLocation.ts&quot;]
   module_src_features_storage_domain_parseStoragePrefix_ts[&quot;src/features/storage/domain/parseStoragePrefix.ts&quot;]
+  module_src_features_storage_utils_buildEtag_ts[&quot;src/features/storage/utils/buildEtag.ts&quot;]
   module_src_features_storage_utils_isFileAsync_ts[&quot;src/features/storage/utils/isFileAsync.ts&quot;]
   module_src_features_storage_utils_isMissingEntry_ts[&quot;src/features/storage/utils/isMissingEntry.ts&quot;]
   module_src_features_storage_utils_runGuardedAsync_ts[&quot;src/features/storage/utils/runGuardedAsync.ts&quot;]
@@ -1207,21 +1371,21 @@ plain directories, so only existing components can redirect a path out of the ro
   </section><section id="view-src-features-storage-adapters-createfsstorageadapter-ts" class="view" data-view="src/features/storage/adapters/createFsStorageAdapter.ts" hidden>
     <section class="panel">
       <h2>src/features/storage/adapters/createFsStorageAdapter.ts</h2>
-      <article class="item" data-search="createFsStorageAdapter src/features/storage/adapters/createFsStorageAdapter.ts Create a MediaStorageAdapter that stores objects as files below a root directory.">
+      <article class="item" data-search="createFsStorageAdapter src/features/storage/adapters/createFsStorageAdapter.ts Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory.">
     <h3>createFsStorageAdapter</h3>
-    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:16:1</code></p>
-    <p>Create a MediaStorageAdapter that stores objects as files below a root directory.</p>
+    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:18:1</code></p>
+    <p>Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory.</p>
 </article><article class="item" data-search="derivePublicUrl src/features/storage/adapters/createFsStorageAdapter.ts Derive the public URL of an object without touching the filesystem.">
     <h3>derivePublicUrl</h3>
-    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:39:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:45:1</code></p>
     <p>Derive the public URL of an object without touching the filesystem.</p>
 </article><article class="item" data-search="normalizeConfig src/features/storage/adapters/createFsStorageAdapter.ts Validate the configuration once, before any filesystem operation uses it.">
     <h3>normalizeConfig</h3>
-    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:55:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:61:1</code></p>
     <p>Validate the configuration once, before any filesystem operation uses it.</p>
 </article><article class="item" data-search="isHttpUrl src/features/storage/adapters/createFsStorageAdapter.ts Report whether a string is an absolute http or https URL.">
     <h3>isHttpUrl</h3>
-    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:78:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/createFsStorageAdapter.ts:84:1</code></p>
     <p>Report whether a string is an absolute http or https URL.</p>
 </article>
     </section>
@@ -1230,19 +1394,19 @@ plain directories, so only existing components can redirect a path out of the ro
       <h2>src/features/storage/adapters/fsStorage.testSupport.ts</h2>
       <article class="item" data-search="bytes src/features/storage/adapters/fsStorage.testSupport.ts Encode text as upload bytes.">
     <h3>bytes</h3>
-    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:17:14</code></p>
+    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:18:14</code></p>
     <p>Encode text as upload bytes.</p>
 </article><article class="item" data-search="errorCode src/features/storage/adapters/fsStorage.testSupport.ts Return the error code of a failed result, or undefined for a successful one.">
     <h3>errorCode</h3>
-    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:20:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:21:1</code></p>
     <p>Return the error code of a failed result, or undefined for a successful one.</p>
 </article><article class="item" data-search="useFsFixture src/features/storage/adapters/fsStorage.testSupport.ts Provide a fresh temporary root and adapter for every test and remove it afterwards.">
     <h3>useFsFixture</h3>
-    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:25:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:26:1</code></p>
     <p>Provide a fresh temporary root and adapter for every test and remove it afterwards.</p>
 </article><article class="item" data-search="seedObjects src/features/storage/adapters/fsStorage.testSupport.ts Upload one small text object per path into the &quot;media&quot; bucket.">
     <h3>seedObjects</h3>
-    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:46:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/fsStorage.testSupport.ts:47:1</code></p>
     <p>Upload one small text object per path into the &quot;media&quot; bucket.</p>
 </article>
     </section>
@@ -1308,12 +1472,66 @@ a published object behind. Without `replace` an existing object is never touched
     <p>Undo the object publication after the metadata could not be published.</p>
 </article>
     </section>
+  </section><section id="view-src-features-storage-adapters-readfilebytesasync-ts" class="view" data-view="src/features/storage/adapters/readFileBytesAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/storage/adapters/readFileBytesAsync.ts</h2>
+      <article class="item" data-search="readFileBytesAsync src/features/storage/adapters/readFileBytesAsync.ts Read a whole regular file through a single open handle.&#10;&#10;The opened handle is checked against the canonical root before and after its use, so a pathname&#10;redirected by a concurrent filesystem actor is rejected. Within one adapter process, callers&#10;serialize reads with upload and remove. For unsynchronized external writes, size checks detect&#10;truncation and extension but cannot detect same-length in-place changes.">
+    <h3>readFileBytesAsync</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:26:1</code></p>
+    <p>Read a whole regular file through a single open handle.
+
+The opened handle is checked against the canonical root before and after its use, so a pathname
+redirected by a concurrent filesystem actor is rejected. Within one adapter process, callers
+serialize reads with upload and remove. For unsynchronized external writes, size checks detect
+truncation and extension but cannot detect same-length in-place changes.</p>
+</article><article class="item" data-search="openFileAsync src/features/storage/adapters/readFileBytesAsync.ts Open a file without following a final symbolic link; null means it does not exist.">
+    <h3>openFileAsync</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:62:1</code></p>
+    <p>Open a file without following a final symbolic link; null means it does not exist.</p>
+</article><article class="item" data-search="verifyOpenedFileAsync src/features/storage/adapters/readFileBytesAsync.ts Verify that the open descriptor is the confined file currently addressed by its pathname.">
+    <h3>verifyOpenedFileAsync</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:75:1</code></p>
+    <p>Verify that the open descriptor is the confined file currently addressed by its pathname.</p>
+</article><article class="item" data-search="isSymlinkRejection src/features/storage/adapters/readFileBytesAsync.ts Report whether a pathname open was rejected because the final component is a symbolic link.">
+    <h3>isSymlinkRejection</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:95:1</code></p>
+    <p>Report whether a pathname open was rejected because the final component is a symbolic link.</p>
+</article><article class="item" data-search="isConfinedPath src/features/storage/adapters/readFileBytesAsync.ts Report whether a resolved filesystem path is the root itself or one of its descendants.">
+    <h3>isConfinedPath</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:100:1</code></p>
+    <p>Report whether a resolved filesystem path is the root itself or one of its descendants.</p>
+</article><article class="item" data-search="fillAsync src/features/storage/adapters/readFileBytesAsync.ts Read from the handle until the buffer is full or the file ends; returns the bytes read.">
+    <h3>fillAsync</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:106:1</code></p>
+    <p>Read from the handle until the buffer is full or the file ends; returns the bytes read.</p>
+</article><article class="item" data-search="notFound src/features/storage/adapters/readFileBytesAsync.ts Build the canonical failure for an absent object.">
+    <h3>notFound</h3>
+    <p class="muted"><code>src/features/storage/adapters/readFileBytesAsync.ts:113:1</code></p>
+    <p>Build the canonical failure for an absent object.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-storage-adapters-readobjectasync-ts" class="view" data-view="src/features/storage/adapters/readObjectAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/storage/adapters/readObjectAsync.ts</h2>
+      <article class="item" data-search="readObjectAsync src/features/storage/adapters/readObjectAsync.ts Read the complete bytes of one stored object directly from the filesystem.&#10;&#10;Nothing is served or fetched over HTTP and nothing is written. When `maxBytes` is set, an object&#10;above the limit fails with `size_limit_exceeded` and no bytes are returned.">
+    <h3>readObjectAsync</h3>
+    <p class="muted"><code>src/features/storage/adapters/readObjectAsync.ts:22:1</code></p>
+    <p>Read the complete bytes of one stored object directly from the filesystem.
+
+Nothing is served or fetched over HTTP and nothing is written. When `maxBytes` is set, an object
+above the limit fails with `size_limit_exceeded` and no bytes are returned.</p>
+</article><article class="item" data-search="readMaxBytes src/features/storage/adapters/readObjectAsync.ts Validate the optional byte limit; undefined means unbounded.">
+    <h3>readMaxBytes</h3>
+    <p class="muted"><code>src/features/storage/adapters/readObjectAsync.ts:63:1</code></p>
+    <p>Validate the optional byte limit; undefined means unbounded.</p>
+</article>
+    </section>
   </section><section id="view-src-features-storage-adapters-readobjectmetadataasync-ts" class="view" data-view="src/features/storage/adapters/readObjectMetadataAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/storage/adapters/readObjectMetadataAsync.ts</h2>
       <article class="item" data-search="readObjectMetadataAsync src/features/storage/adapters/readObjectMetadataAsync.ts Describe one stored object from its file stats and persisted content type.">
     <h3>readObjectMetadataAsync</h3>
-    <p class="muted"><code>src/features/storage/adapters/readObjectMetadataAsync.ts:10:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/readObjectMetadataAsync.ts:12:1</code></p>
     <p>Describe one stored object from its file stats and persisted content type.</p>
 </article>
     </section>
@@ -1434,6 +1652,15 @@ object nor changed metadata behind.</p>
     <p>Build the failure for an unsafe list prefix.</p>
 </article>
     </section>
+  </section><section id="view-src-features-storage-utils-buildetag-ts" class="view" data-view="src/features/storage/utils/buildEtag.ts" hidden>
+    <section class="panel">
+      <h2>src/features/storage/utils/buildEtag.ts</h2>
+      <article class="item" data-search="buildEtag src/features/storage/utils/buildEtag.ts Build the weak validator of an object; it changes whenever its size or modification time does.">
+    <h3>buildEtag</h3>
+    <p class="muted"><code>src/features/storage/utils/buildEtag.ts:2:1</code></p>
+    <p>Build the weak validator of an object; it changes whenever its size or modification time does.</p>
+</article>
+    </section>
   </section><section id="view-src-features-storage-utils-isfileasync-ts" class="view" data-view="src/features/storage/utils/isFileAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/storage/utils/isFileAsync.ts</h2>
@@ -1502,15 +1729,16 @@ directory tree with other metadata, so objects such as `foo` and `foo.json/bar` 
   </section><section id="view-src-features-storage-utils-withobjectlockasync-ts" class="view" data-view="src/features/storage/utils/withObjectLockAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/storage/utils/withObjectLockAsync.ts</h2>
-      <article class="item" data-search="withObjectLockAsync src/features/storage/utils/withObjectLockAsync.ts Run one mutation of an object after all earlier mutations of the same object have settled.&#10;&#10;Body and metadata of an object are written by several steps. Serializing upload and remove per&#10;object keeps those steps of different calls from interleaving, so a rollback can never overwrite&#10;the result of another mutation. The lock is process-local, which is the supported concurrency&#10;boundary; reads stay lock-free.">
+      <article class="item" data-search="withObjectLockAsync src/features/storage/utils/withObjectLockAsync.ts Run one object operation after all earlier operations of the same object have settled.&#10;&#10;Body and metadata of an object are written by several steps. Serializing upload and remove per&#10;object keeps those steps of different calls from interleaving, so a rollback can never overwrite&#10;the result of another mutation. Reads join the same queue, so their body and metadata describe&#10;one completed adapter operation. The lock is process-local, which is the supported concurrency&#10;boundary.">
     <h3>withObjectLockAsync</h3>
-    <p class="muted"><code>src/features/storage/utils/withObjectLockAsync.ts:13:1</code></p>
-    <p>Run one mutation of an object after all earlier mutations of the same object have settled.
+    <p class="muted"><code>src/features/storage/utils/withObjectLockAsync.ts:14:1</code></p>
+    <p>Run one object operation after all earlier operations of the same object have settled.
 
 Body and metadata of an object are written by several steps. Serializing upload and remove per
 object keeps those steps of different calls from interleaving, so a rollback can never overwrite
-the result of another mutation. The lock is process-local, which is the supported concurrency
-boundary; reads stay lock-free.</p>
+the result of another mutation. Reads join the same queue, so their body and metadata describe
+one completed adapter operation. The lock is process-local, which is the supported concurrency
+boundary.</p>
 </article>
     </section>
   </section>

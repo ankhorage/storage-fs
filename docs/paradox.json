@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -134,6 +134,16 @@
       "exports": []
     },
     {
+      "path": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "src/features/storage/utils/withObjectLockAsync.ts",
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -147,6 +157,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/storage/adapters/listObjectsAsync.ts",
+        "src/features/storage/adapters/readObjectAsync.ts",
         "src/features/storage/adapters/removeObjectAsync.ts",
         "src/features/storage/adapters/resolveObjectAsync.ts",
         "src/features/storage/adapters/uploadObjectAsync.ts",
@@ -224,11 +235,53 @@
       ]
     },
     {
+      "path": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "src/features/storage/adapters/readFileBytesAsync.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/adapters/readFileBytesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/utils/buildEtag.ts",
+        "src/features/storage/utils/isMissingEntry.ts",
+        "src/features/storage/utils/storageFailure.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "readFileBytesAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/readObjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "src/features/storage/adapters/openRootAsync.ts",
+        "src/features/storage/adapters/readFileBytesAsync.ts",
+        "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+        "src/features/storage/adapters/resolveSidecarAsync.ts",
+        "src/features/storage/domain/parseStorageLocation.ts",
+        "src/features/storage/utils/runGuardedAsync.ts",
+        "src/features/storage/utils/storageFailure.ts",
+        "src/features/storage/utils/withObjectLockAsync.ts",
+        "src/types/fsStorage.ts"
+      ],
+      "exports": [
+        "readObjectAsync"
+      ]
+    },
+    {
       "path": "src/features/storage/adapters/readObjectMetadataAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
-        "src/features/storage/adapters/resolveSidecarAsync.ts"
+        "src/features/storage/adapters/resolveSidecarAsync.ts",
+        "src/features/storage/utils/buildEtag.ts"
       ],
       "exports": [
         "readObjectMetadataAsync"
@@ -357,6 +410,14 @@
       ]
     },
     {
+      "path": "src/features/storage/utils/buildEtag.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "buildEtag"
+      ]
+    },
+    {
       "path": "src/features/storage/utils/isFileAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -444,7 +505,7 @@
     {
       "name": "createFsStorageAdapter",
       "title": null,
-      "description": "Create a MediaStorageAdapter that stores objects as files below a root directory.",
+      "description": "Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -452,7 +513,7 @@
       "modulePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -463,7 +524,7 @@
       ],
       "signatures": [
         {
-          "label": "(config: FsStorageAdapterConfig) => MediaStorageAdapter",
+          "label": "(config: FsStorageAdapterConfig) => MediaStorageAdapter & StorageReadAdapter",
           "parameters": [
             {
               "name": "config",
@@ -472,7 +533,7 @@
               "description": null
             }
           ],
-          "returnType": "MediaStorageAdapter",
+          "returnType": "MediaStorageAdapter & StorageReadAdapter",
           "returnDescription": null
         }
       ],
@@ -605,12 +666,12 @@
     },
     {
       "name": "createFsStorageAdapter",
-      "description": "Create a MediaStorageAdapter that stores objects as files below a root directory.",
+      "description": "Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       }
     },
@@ -621,7 +682,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
-        "line": 39,
+        "line": 45,
         "column": 1
       }
     },
@@ -632,7 +693,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
-        "line": 55,
+        "line": 61,
         "column": 1
       }
     },
@@ -643,7 +704,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
-        "line": 78,
+        "line": 84,
         "column": 1
       }
     },
@@ -654,7 +715,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
-        "line": 17,
+        "line": 18,
         "column": 14
       }
     },
@@ -665,7 +726,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -676,7 +737,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       }
     },
@@ -687,7 +748,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/fsStorage.testSupport.ts",
-        "line": 46,
+        "line": 47,
         "column": 1
       }
     },
@@ -802,13 +863,112 @@
       }
     },
     {
+      "name": "readFileBytesAsync",
+      "description": "Read a whole regular file through a single open handle.\n\nThe opened handle is checked against the canonical root before and after its use, so a pathname\nredirected by a concurrent filesystem actor is rejected. Within one adapter process, callers\nserialize reads with upload and remove. For unsynchronized external writes, size checks detect\ntruncation and extension but cannot detect same-length in-place changes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "openFileAsync",
+      "description": "Open a file without following a final symbolic link; null means it does not exist.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "verifyOpenedFileAsync",
+      "description": "Verify that the open descriptor is the confined file currently addressed by its pathname.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSymlinkRejection",
+      "description": "Report whether a pathname open was rejected because the final component is a symbolic link.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "isConfinedPath",
+      "description": "Report whether a resolved filesystem path is the root itself or one of its descendants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "fillAsync",
+      "description": "Read from the handle until the buffer is full or the file ends; returns the bytes read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "notFound",
+      "description": "Build the canonical failure for an absent object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "readObjectAsync",
+      "description": "Read the complete bytes of one stored object directly from the filesystem.\n\nNothing is served or fetched over HTTP and nothing is written. When `maxBytes` is set, an object\nabove the limit fails with `size_limit_exceeded` and no bytes are returned.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readObjectAsync.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "readMaxBytes",
+      "description": "Validate the optional byte limit; undefined means unbounded.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readObjectAsync.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
       "name": "readObjectMetadataAsync",
       "description": "Describe one stored object from its file stats and persisted content type.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/readObjectMetadataAsync.ts",
-        "line": 10,
+        "line": 12,
         "column": 1
       }
     },
@@ -1000,6 +1160,17 @@
       }
     },
     {
+      "name": "buildEtag",
+      "description": "Build the weak validator of an object; it changes whenever its size or modification time does.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/utils/buildEtag.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "isFileAsync",
       "description": "Report whether a regular file exists at the path; links and directories are not objects.",
       "see": [],
@@ -1089,12 +1260,12 @@
     },
     {
       "name": "withObjectLockAsync",
-      "description": "Run one mutation of an object after all earlier mutations of the same object have settled.\n\nBody and metadata of an object are written by several steps. Serializing upload and remove per\nobject keeps those steps of different calls from interleaving, so a rollback can never overwrite\nthe result of another mutation. The lock is process-local, which is the supported concurrency\nboundary; reads stay lock-free.",
+      "description": "Run one object operation after all earlier operations of the same object have settled.\n\nBody and metadata of an object are written by several steps. Serializing upload and remove per\nobject keeps those steps of different calls from interleaving, so a rollback can never overwrite\nthe result of another mutation. Reads join the same queue, so their body and metadata describe\none completed adapter operation. The lock is process-local, which is the supported concurrency\nboundary.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/utils/withObjectLockAsync.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     }
@@ -1105,7 +1276,7 @@
       "name": "createFsStorageAdapter",
       "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts",
       "symbolName": "createFsStorageAdapter",
-      "description": "Create a MediaStorageAdapter that stores objects as files below a root directory.",
+      "description": "Create a MediaStorageAdapter and StorageReadAdapter that store objects as files below a root directory.",
       "isReadme": false
     }
   ],
@@ -1177,6 +1348,21 @@
         "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
       },
       {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toPath": "src/features/storage/utils/withObjectLockAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
         "fromPath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts"
@@ -1209,6 +1395,11 @@
       {
         "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
         "toPath": "src/features/storage/adapters/listObjectsAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsStorageAdapter.ts",
+        "toPath": "src/features/storage/adapters/readObjectAsync.ts",
         "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
       },
       {
@@ -1305,6 +1496,91 @@
         "fromPath": "src/features/storage/adapters/publishObjectAsync.ts",
         "toPath": "src/features/storage/utils/storageFailure.ts",
         "sourcePath": "src/features/storage/adapters/publishObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toPath": "src/features/storage/adapters/fsStorage.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toPath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "toPath": "src/features/storage/utils/buildEtag.ts",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "toPath": "src/features/storage/utils/isMissingEntry.ts",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/types/fsStorage.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/domain/parseStorageLocation.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/utils/runGuardedAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/utils/storageFailure.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/utils/withObjectLockAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/confineObjectPathAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/openRootAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/readFileBytesAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/readSidecarContentTypeAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectAsync.ts",
+        "toPath": "src/features/storage/adapters/resolveSidecarAsync.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readObjectMetadataAsync.ts",
+        "toPath": "src/features/storage/utils/buildEtag.ts",
+        "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
       },
       {
         "fromPath": "src/features/storage/adapters/readObjectMetadataAsync.ts",
@@ -1886,6 +2162,96 @@
         "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.list.test.ts"
       },
       {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "useFsFixture",
+        "callExpression": "useFsFixture",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "createFsStorageAdapter",
+        "callExpression": "createFsStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "errorCode",
+        "callExpression": "errorCode",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "stat",
+        "callExpression": "stat",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts",
+        "toSymbol": "withObjectLockAsync",
+        "callExpression": "withObjectLockAsync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.read.test.ts"
+      },
+      {
         "fromSymbol": "src/features/storage/adapters/createFsStorageAdapter.safety.test.ts",
         "toSymbol": "useFsFixture",
         "callExpression": "useFsFixture",
@@ -1997,6 +2363,12 @@
         "fromSymbol": "resolve",
         "toSymbol": "resolveObjectAsync",
         "callExpression": "resolveObjectAsync",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "read",
+        "toSymbol": "readObjectAsync",
+        "callExpression": "readObjectAsync",
         "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
       },
       {
@@ -2324,6 +2696,246 @@
         "sourcePath": "src/features/storage/adapters/publishObjectAsync.ts"
       },
       {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "useFsFixture",
+        "callExpression": "useFsFixture",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "realpath",
+        "callExpression": "realpath",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "readFileBytesAsync",
+        "callExpression": "readFileBytesAsync",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readFileBytesAsync.test.ts",
+        "toSymbol": "errorCode",
+        "callExpression": "errorCode",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readFileBytesAsync",
+        "toSymbol": "openFileAsync",
+        "callExpression": "openFileAsync",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "readFileBytesAsync",
+        "toSymbol": "notFound",
+        "callExpression": "notFound",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "readFileBytesAsync",
+        "toSymbol": "verifyOpenedFileAsync",
+        "callExpression": "verifyOpenedFileAsync",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "readFileBytesAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "readFileBytesAsync",
+        "toSymbol": "fillAsync",
+        "callExpression": "fillAsync",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "readFileBytesAsync",
+        "toSymbol": "buildEtag",
+        "callExpression": "buildEtag",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "openFileAsync",
+        "toSymbol": "open",
+        "callExpression": "open",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "openFileAsync",
+        "toSymbol": "isMissingEntry",
+        "callExpression": "isMissingEntry",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "openFileAsync",
+        "toSymbol": "isSymlinkRejection",
+        "callExpression": "isSymlinkRejection",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "openFileAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyOpenedFileAsync",
+        "toSymbol": "realpath",
+        "callExpression": "realpath",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyOpenedFileAsync",
+        "toSymbol": "isConfinedPath",
+        "callExpression": "isConfinedPath",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyOpenedFileAsync",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyOpenedFileAsync",
+        "toSymbol": "stat",
+        "callExpression": "stat",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "isConfinedPath",
+        "toSymbol": "relative",
+        "callExpression": "relative",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "isConfinedPath",
+        "toSymbol": "isAbsolute",
+        "callExpression": "isAbsolute",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "fillAsync",
+        "toSymbol": "fillAsync",
+        "callExpression": "fillAsync",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "notFound",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/readFileBytesAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectAsync",
+        "toSymbol": "parseStorageLocation",
+        "callExpression": "parseStorageLocation",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectAsync",
+        "toSymbol": "readMaxBytes",
+        "callExpression": "readMaxBytes",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectAsync",
+        "toSymbol": "runGuardedAsync",
+        "callExpression": "runGuardedAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "openRootAsync",
+        "callExpression": "openRootAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "confineObjectPathAsync",
+        "callExpression": "confineObjectPathAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "withObjectLockAsync",
+        "callExpression": "withObjectLockAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "readFileBytesAsync",
+        "callExpression": "readFileBytesAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "resolveSidecarAsync",
+        "callExpression": "resolveSidecarAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/readObjectAsync.ts",
+        "toSymbol": "readSidecarContentTypeAsync",
+        "callExpression": "readSidecarContentTypeAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readMaxBytes",
+        "toSymbol": "storageFailure",
+        "callExpression": "storageFailure",
+        "sourcePath": "src/features/storage/adapters/readObjectAsync.ts"
+      },
+      {
         "fromSymbol": "readObjectMetadataAsync",
         "toSymbol": "resolveSidecarAsync",
         "callExpression": "resolveSidecarAsync",
@@ -2345,6 +2957,12 @@
         "fromSymbol": "readObjectMetadataAsync",
         "toSymbol": "readSidecarContentTypeAsync",
         "callExpression": "readSidecarContentTypeAsync",
+        "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readObjectMetadataAsync",
+        "toSymbol": "buildEtag",
+        "callExpression": "buildEtag",
         "sourcePath": "src/features/storage/adapters/readObjectMetadataAsync.ts"
       },
       {
@@ -2729,6 +3347,11 @@
       {
         "fromSymbol": "createFsStorageAdapter",
         "toType": "MediaStorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "createFsStorageAdapter",
+        "toType": "StorageReadAdapter",
         "sourcePath": "src/features/storage/adapters/createFsStorageAdapter.ts"
       }
     ],
