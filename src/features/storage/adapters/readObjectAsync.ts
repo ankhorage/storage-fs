@@ -33,11 +33,12 @@ export async function readObjectAsync(
     if (realRoot === null) return storageFailure('not_found', 'No object exists at this path.');
     const target = await confineObjectPathAsync(realRoot, [bucket, ...segments]);
     if (!target.ok) return target;
-    const sidecar = await resolveSidecarAsync(realRoot, bucket, path);
-    if (!sidecar.ok) return sidecar;
 
     const content = await readFileBytesAsync(target.data, limit.data);
     if (!content.ok) return content;
+    // Metadata is only needed once the object itself has been read successfully.
+    const sidecar = await resolveSidecarAsync(realRoot, bucket, path);
+    if (!sidecar.ok) return sidecar;
     const contentType = await readSidecarContentTypeAsync(sidecar.data);
     const { body, etag } = content.data;
     return {
